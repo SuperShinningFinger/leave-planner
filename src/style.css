@@ -1,0 +1,339 @@
+:root {
+  font-family: var(--nt-font);
+  font-size: var(--nt-font-size);
+  line-height: var(--nt-line-height);
+  color: var(--nt-text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* 触摸目标与输入：移动端点按区域不小于 44px，输入跟随主题字号避免 iOS 缩放 */
+button,
+nt-button,
+nt-select,
+nt-segmented option,
+input {
+  touch-action: manipulation;
+}
+
+input,
+textarea {
+  font-family: var(--nt-font);
+  font-size: var(--nt-font-size);
+  line-height: var(--nt-line-height);
+  min-height: 44px;
+}
+
+.page {
+  display: grid;
+  gap: var(--nt-space);
+  padding: var(--nt-space);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nt-space);
+  flex-wrap: wrap;
+}
+
+.muted {
+  color: var(--nt-text-variant);
+}
+
+.card {
+  background: var(--nt-group);
+  border-radius: var(--nt-radius);
+  padding: var(--nt-space);
+}
+
+.section-title {
+  font-weight: 700;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--nt-space);
+  flex-wrap: wrap;
+}
+
+.toolbar > strong {
+  min-width: 8em;
+  text-align: center;
+}
+
+/* 登记按钮是日历页的主操作：默认实心主色 + 加粗，确保在工具栏里最醒目。
+   背景/前景沿用 nt-button 组件默认样式，不覆盖以免破坏深浅主题适配。 */
+#quickOpenBtn {
+  font-weight: 700;
+  min-height: 44px;
+}
+
+.week-head {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: calc(var(--nt-space) / 3);
+  margin-top: var(--nt-space);
+  color: var(--nt-text-variant);
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: calc(var(--nt-space) / 3);
+  margin-top: calc(var(--nt-space) / 3);
+}
+
+.day {
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--nt-space) / 4);
+  border: 0;
+  border-radius: var(--nt-radius-small);
+  background: var(--nt-surface-container);
+  color: var(--nt-text);
+}
+
+.day.today {
+  outline: 2px solid var(--nt-primary);
+}
+
+.day.selected {
+  background: var(--nt-primary-container);
+  color: var(--nt-on-primary-container);
+}
+
+.day.blank {
+  visibility: hidden;
+}
+
+.dots {
+  display: flex;
+  gap: calc(var(--nt-space) / 5);
+  min-height: 8px;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot.overtime {
+  background: var(--nt-chart-1);
+}
+
+.dot.comp {
+  background: var(--nt-chart-2);
+}
+
+.dot.leave {
+  background: var(--nt-chart-3);
+}
+
+.dot.late {
+  background: var(--nt-chart-4);
+}
+
+.dot.absent {
+  background: var(--nt-chart-5, var(--nt-error));
+}
+
+.legend {
+  display: flex;
+  gap: var(--nt-space);
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: var(--nt-space);
+  color: var(--nt-text-variant);
+}
+
+.legend .item {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--nt-space) / 3);
+}
+
+.list {
+  display: grid;
+  gap: calc(var(--nt-space) / 2);
+}
+
+.form {
+  display: grid;
+  gap: var(--nt-space);
+}
+
+.field {
+  display: grid;
+  gap: calc(var(--nt-space) / 3);
+}
+
+.field > label {
+  color: var(--nt-text-variant);
+}
+
+.row-end {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--nt-space) / 2);
+  flex-wrap: wrap;
+}
+
+.columns {
+  display: grid;
+  gap: var(--nt-space);
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: calc(var(--nt-space) / 2);
+}
+
+.kpi {
+  background: var(--nt-group);
+  border-radius: var(--nt-radius);
+  padding: var(--nt-space);
+  display: grid;
+  gap: calc(var(--nt-space) / 3);
+}
+
+.kpi > span:last-child {
+  font-weight: 700;
+}
+
+.hint {
+  color: var(--nt-text-variant);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--nt-space);
+}
+
+.overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--nt-press);
+  backdrop-filter: blur(2px);
+}
+
+.overlay-sheet {
+  position: relative;
+  width: min(100%, 480px);
+  max-height: 100%;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px var(--nt-press);
+}
+
+.overlay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nt-space);
+}
+
+/* ---------- 窄屏 / 手机适配（跟随 nt.context.layout === "narrow"） ---------- */
+
+/* 顶部分段菜单：7 个选项在手机上放不下，窄屏改用下拉框切换视图。
+   下拉框占满宽度，触摸区不小于 44px。 */
+#tabsSelect {
+  display: none;
+}
+
+body.narrow #tabs {
+  display: none;
+}
+
+body.narrow #tabsSelect {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+}
+
+/* 日历格子：手机上按宽度自适应，保持接近正方形的触摸区，数字和圆点缩小避免拥挤 */
+body.narrow .day {
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  gap: 0;
+}
+
+body.narrow .dots {
+  min-height: 0;
+  gap: 2px;
+}
+
+body.narrow .dot {
+  width: 6px;
+  height: 6px;
+}
+
+/* 工具栏：月份标题不再占固定宽度，让前后箭头与“登记”按钮能在窄屏排开 */
+body.narrow .toolbar > strong {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* 图例：缩小间距，允许换行 */
+body.narrow .legend {
+  gap: calc(var(--nt-space) / 2);
+}
+
+/* 统计卡片：手机上两列更紧凑 */
+body.narrow .summary {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* 浮层：手机上贴近底部弹出，留出安全区，避免遮挡顶部状态 */
+body.narrow .overlay {
+  align-items: flex-end;
+  padding: 0;
+}
+
+body.narrow .overlay-sheet {
+  width: 100%;
+  max-height: 90vh;
+  border-radius: var(--nt-radius) var(--nt-radius) 0 0;
+  padding-bottom: calc(var(--nt-space) + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 800px) {
+  .page {
+    max-width: 1024px;
+    margin: 0 auto;
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--nt-space);
+  }
+}

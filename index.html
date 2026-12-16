@@ -1,0 +1,278 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <div>
+          <strong id="appTitle"></strong>
+          <div id="appSubtitle" class="muted"></div>
+        </div>
+      </header>
+
+      <nt-segmented id="tabs">
+        <option value="calendar"></option>
+        <option value="overtime"></option>
+        <option value="comp"></option>
+        <option value="leave"></option>
+        <option value="late"></option>
+        <option value="absent"></option>
+        <option value="stats"></option>
+      </nt-segmented>
+      <nt-select id="tabsSelect" aria-label="视图"></nt-select>
+
+      <section id="calendarView">
+        <div class="card">
+          <div class="toolbar">
+            <nt-button id="prevMonthBtn" variant="text"></nt-button>
+            <strong id="monthLabel"></strong>
+            <nt-button id="nextMonthBtn" variant="text"></nt-button>
+            <nt-button id="thisMonthBtn" variant="text"></nt-button>
+            <nt-button id="quickOpenBtn"></nt-button>
+          </div>
+          <div id="weekHead" class="week-head"></div>
+          <div id="calendarGrid" class="grid"></div>
+          <div id="legend" class="legend"></div>
+        </div>
+
+        <div id="quickOverlay" class="overlay" hidden>
+          <div id="quickBackdrop" class="overlay-backdrop"></div>
+          <div class="card form overlay-sheet">
+            <div class="overlay-head">
+              <div id="quickTitle" class="section-title"></div>
+              <nt-button id="quickCloseBtn" variant="text" aria-label="关闭"></nt-button>
+            </div>
+            <div class="toolbar">
+              <nt-button id="quickTypeOt"></nt-button>
+              <nt-button id="quickTypeComp"></nt-button>
+              <nt-button id="quickTypeLeave"></nt-button>
+              <nt-button id="quickTypeLate"></nt-button>
+              <nt-button id="quickTypeAbsent"></nt-button>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label id="quickDateLabel"></label>
+                <nt-button id="quickDateBtn"></nt-button>
+              </div>
+              <div id="quickSlotField" class="field">
+                <label id="quickSlotLabel"></label>
+                <nt-select id="quickSlot"></nt-select>
+                <div id="quickSlotHint" class="hint"></div>
+              </div>
+            </div>
+            <div id="quickOvertimeField" class="field" hidden>
+              <label id="quickOvertimeLabel"></label>
+              <nt-select id="quickOvertime"></nt-select>
+              <div id="quickNoAvailable" class="hint"></div>
+            </div>
+            <div class="field">
+              <label id="quickNoteLabel"></label>
+              <input id="quickNote" type="text" />
+            </div>
+            <div class="toolbar">
+              <nt-button id="quickAddBtn"></nt-button>
+              <nt-button id="quickImportBtn" variant="text" hidden></nt-button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card form" id="editCard" hidden>
+          <div id="editTitle" class="section-title"></div>
+          <div class="form-grid">
+            <div class="field">
+              <label id="editDateLabel"></label>
+              <nt-button id="editDateBtn"></nt-button>
+            </div>
+            <div class="field">
+              <label id="editSlotLabel"></label>
+              <nt-select id="editSlot"></nt-select>
+              <div id="editSlotHint" class="hint"></div>
+            </div>
+          </div>
+          <div class="field" id="editStatusField" hidden>
+            <label id="editStatusLabel"></label>
+            <nt-select id="editStatus"></nt-select>
+          </div>
+          <div class="field" id="editOvertimeField" hidden>
+            <label id="editOvertimeLabel"></label>
+            <nt-select id="editOvertime"></nt-select>
+            <div id="editNoAvailable" class="hint"></div>
+          </div>
+          <div class="field">
+            <label id="editNoteLabel"></label>
+            <input id="editNote" type="text" />
+          </div>
+          <div class="toolbar">
+            <nt-button id="editSaveBtn"></nt-button>
+            <nt-button id="editCancelBtn" variant="text"></nt-button>
+          </div>
+        </div>
+
+        <div id="dayTitle" class="section-title"></div>
+        <div id="dayList" class="list"></div>
+      </section>
+
+      <section id="overtimeView" hidden>
+        <div class="card form">
+          <div class="form-grid">
+            <div class="field">
+              <label id="otDateLabel"></label>
+              <nt-button id="otDateBtn"></nt-button>
+            </div>
+            <div class="field">
+              <label id="otSlotLabel"></label>
+              <nt-select id="otSlot"></nt-select>
+              <div id="otSlotHint" class="hint"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label id="otNoteLabel"></label>
+            <input id="otNote" type="text" />
+          </div>
+          <div id="otHint" class="hint"></div>
+          <div class="toolbar">
+            <nt-button id="otAddBtn"></nt-button>
+            <nt-button id="otImportBtn" variant="text"></nt-button>
+          </div>
+        </div>
+        <div id="otListTitle" class="section-title"></div>
+        <div id="otList" class="list"></div>
+      </section>
+
+      <section id="usageView" hidden>
+        <div class="card form">
+          <div id="usSectionTitle" class="section-title"></div>
+          <div class="form-grid">
+            <div class="field">
+              <label id="usDateLabel"></label>
+              <nt-button id="usDateBtn"></nt-button>
+            </div>
+            <div class="field">
+              <label id="usSlotLabel"></label>
+              <nt-select id="usSlot"></nt-select>
+              <div id="usSlotHint" class="hint"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label id="usOvertimeLabel"></label>
+            <nt-select id="usOvertime"></nt-select>
+            <div id="usNoAvailable" class="hint"></div>
+          </div>
+          <div class="field">
+            <label id="usNoteLabel"></label>
+            <input id="usNote" type="text" />
+          </div>
+          <nt-button id="usAddBtn"></nt-button>
+        </div>
+        <div id="usListTitle" class="section-title"></div>
+        <div id="usList" class="list"></div>
+      </section>
+
+      <section id="statsView" hidden>
+        <div class="card top">
+          <div>
+            <div id="statsTitle" class="section-title"></div>
+            <div id="statsSubtitle" class="muted"></div>
+          </div>
+          <nt-button id="archiveBtn"></nt-button>
+        </div>
+
+        <div id="summary" class="summary"></div>
+
+        <div class="card form">
+          <div class="field">
+            <label id="filterTypeLabel"></label>
+            <nt-segmented id="filterType">
+              <option value="all"></option>
+              <option value="overtime"></option>
+              <option value="comp"></option>
+              <option value="leave"></option>
+              <option value="late"></option>
+              <option value="absent"></option>
+            </nt-segmented>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label id="filterStatusLabel"></label>
+              <nt-select id="filterStatus"></nt-select>
+            </div>
+            <div class="field">
+              <label id="filterKeywordLabel"></label>
+              <input id="filterKeyword" type="text" />
+            </div>
+            <div class="field">
+              <label id="filterFromLabel"></label>
+              <nt-button id="filterFromBtn"></nt-button>
+            </div>
+            <div class="field">
+              <label id="filterToLabel"></label>
+              <nt-button id="filterToBtn"></nt-button>
+            </div>
+          </div>
+          <div id="filterNote" class="hint"></div>
+          <div class="toolbar">
+            <nt-button id="clearBtn" variant="text"></nt-button>
+            <nt-button id="clearAllBtn" variant="danger"></nt-button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <span id="listTitle" class="section-title"></span>
+          <span id="listCount" class="muted"></span>
+        </div>
+        <div id="eventList" class="list"></div>
+      </section>
+
+      <section id="lateView" hidden>
+        <div class="card form">
+          <div id="lateSectionTitle" class="section-title"></div>
+          <div class="form-grid">
+            <div class="field">
+              <label id="lateDateLabel"></label>
+              <nt-button id="lateDateBtn"></nt-button>
+            </div>
+            <div class="field">
+              <label id="lateSlotLabel"></label>
+              <nt-select id="lateSlot"></nt-select>
+              <div id="lateSlotHint" class="hint"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label id="lateNoteLabel"></label>
+            <input id="lateNote" type="text" />
+          </div>
+          <nt-button id="lateAddBtn"></nt-button>
+        </div>
+        <div id="lateListTitle" class="section-title"></div>
+        <div id="lateList" class="list"></div>
+      </section>
+
+      <section id="absentView" hidden>
+        <div class="card form">
+          <div id="absentSectionTitle" class="section-title"></div>
+          <div class="form-grid">
+            <div class="field">
+              <label id="absentDateLabel"></label>
+              <nt-button id="absentDateBtn"></nt-button>
+            </div>
+            <div class="field">
+              <label id="absentSlotLabel"></label>
+              <nt-select id="absentSlot"></nt-select>
+              <div id="absentSlotHint" class="hint"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label id="absentNoteLabel"></label>
+            <input id="absentNote" type="text" />
+          </div>
+          <nt-button id="absentAddBtn"></nt-button>
+        </div>
+        <div id="absentListTitle" class="section-title"></div>
+        <div id="absentList" class="list"></div>
+      </section>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
