@@ -1,14 +1,19 @@
 /* Phone home-screen widgets: the whole WebView is one card, sized to the widget itself.
-   The card's inline styles already stretch past the host padding and use a tiny radius on
-   narrow slots, so only the short 1x2 / 2x1 layout needs a rule here. */
+   The inline styles already adapt the content to any slot height; here we only stretch the
+   background further past the host padding and switch 1x2 / 2x1 widgets to a single line. */
 @media (max-height: 200px) {
   .lp-card {
     margin: -32px !important;
     min-height: calc(100% + 64px) !important;
   }
 
-  .lp-body {
+  .lp-bg {
     border-radius: 0 !important;
+  }
+
+  .lp-body {
+    margin: 32px !important;
+    height: calc(100% - 64px) !important;
   }
 }
 
@@ -24,6 +29,10 @@
   }
 
   .lp-msg {
+    font-size: 14px !important;
+  }
+
+  .lp-msg-short {
     font-size: 14px !important;
   }
 }

@@ -55,11 +55,16 @@ function buildCard(info: DayInfo, w: Words): Card {
   // narrow phone slots stay square (the host clips them to 20dp, no white crescent) while
   // wide desktop slots stay rounded.
   const text = `min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-weight:800;line-height:1.15;white-space:nowrap`;
-  const html = `<div class="lp-card" style="display:flex;height:100%;min-width:0;box-sizing:border-box;font-family:var(--nt-font);container-type:inline-size;margin:-32px;min-height:calc(100% + 64px)">` +
-    `<div class="lp-body" style="display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;box-sizing:border-box;overflow:hidden;gap:2px;padding:clamp(10px,5cqw,18px) clamp(14px,8cqw,24px);border-radius:2px;border-radius:clamp(2px,calc(22cqw - 38px),24px);${bg};color:var(--nt-text)">` +
-    `<span class="lp-label" style="display:inline-flex;align-items:center;${pill};padding:2px 8px;padding:clamp(2px,1.2cqw,4px) clamp(6px,3cqw,12px);border-radius:999px;font-size:10px;font-size:clamp(10px,6cqw,14px);font-weight:800;line-height:1.1;white-space:nowrap">${escapeHtml(info.label)}</span>` +
-    `<span class="lp-msg" style="${en ? "display:none;" : ""}${text};font-size:13px;font-size:clamp(13px,8cqw,20px)">${escapeHtml(info.message)}</span>` +
-    `<span class="lp-msg-short" style="${en ? "" : "display:none;"}${text};font-size:13px;font-size:clamp(13px,8cqw,20px)">${escapeHtml(info.shortMessage)}</span>` +
+  // The background layer stretches past the host padding (so phone widgets have no white
+  // crescent), while the content layer pulls the same amount back in. That keeps the text
+  // centred inside the visible slot even in very short desktop menu-bar cards (~35px tall).
+  // Font sizes use both container width and height so a short card never clips its lines.
+  const html = `<div class="lp-card" style="position:relative;display:flex;height:100%;min-height:calc(100% + 24px);min-width:0;box-sizing:border-box;font-family:var(--nt-font);container-type:inline-size;margin:-12px">` +
+    `<div class="lp-bg" style="position:absolute;inset:0;box-sizing:border-box;border-radius:9px;border-radius:clamp(9px,8cqw,24px);${bg}"></div>` +
+    `<div class="lp-body" style="position:relative;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;box-sizing:border-box;overflow:hidden;gap:1px;margin:12px;height:calc(100% - 24px);padding:clamp(1px,1cqw,10px) clamp(8px,4cqw,20px);container-type:size;color:var(--nt-text)">` +
+    `<span class="lp-label" style="display:inline-flex;align-items:center;${pill};padding:2px 8px;padding:clamp(1px,1cqw,3px) clamp(6px,3cqw,12px);border-radius:999px;font-size:9px;font-size:clamp(9px,min(8cqw,20cqh),14px);font-weight:800;line-height:1.1;white-space:nowrap">${escapeHtml(info.label)}</span>` +
+    `<span class="lp-msg" style="${en ? "display:none;" : ""}${text};font-size:11px;font-size:clamp(11px,min(11cqw,30cqh),22px)">${escapeHtml(info.message)}</span>` +
+    `<span class="lp-msg-short" style="${en ? "" : "display:none;"}${text};font-size:11px;font-size:clamp(11px,min(11cqw,30cqh),22px)">${escapeHtml(info.shortMessage)}</span>` +
     `</div></div>`;
   return {
     title: `${w.cardTitle} · ${info.label}`,
