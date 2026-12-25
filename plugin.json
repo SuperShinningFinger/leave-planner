@@ -9,6 +9,7 @@
   "api": "1.0",
   "categories": ["tool", "stats"],
   "icon": "icon.svg",
+  "screenshots": ["screenshot.png"],
   "screens": ["phone", "computer"],
   "permissions": ["read", "write"],
   "pages": [

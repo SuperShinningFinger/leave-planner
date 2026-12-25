@@ -171,6 +171,18 @@ export interface Words {
   statsCount: (count: number) => string;
   pickDate: string;
   dateSet: (date: string) => string;
+  cardTitle: string;
+  cardToday: string;
+  cardTomorrow: string;
+  cardCompAm: string;
+  cardCompPm: string;
+  cardCompAll: string;
+  cardNoComp: string;
+  cardValueAm: string;
+  cardValuePm: string;
+  cardValueAll: string;
+  cardValueNone: string;
+  cardSummary: (today: string, tomorrow: string) => string;
 }
 
 const zh: Words = {
@@ -340,6 +352,18 @@ const zh: Words = {
   statsCount: (count) => `共 ${count} 条记录`,
   pickDate: "选择日期",
   dateSet: (date) => `已选：${date}`,
+  cardTitle: "调休速览",
+  cardToday: "今天",
+  cardTomorrow: "明天",
+  cardCompAm: "上午调休啦",
+  cardCompPm: "下午调休啦",
+  cardCompAll: "全天调休啦",
+  cardNoComp: "暂无调休",
+  cardValueAm: "上午调休",
+  cardValuePm: "下午调休",
+  cardValueAll: "全天调休",
+  cardValueNone: "暂无调休",
+  cardSummary: (today, tomorrow) => `${today}；${tomorrow}`,
 };
 
 const en: Words = {
@@ -509,6 +533,18 @@ const en: Words = {
   statsCount: (count) => `${count} records`,
   pickDate: "Pick a date",
   dateSet: (date) => `Picked: ${date}`,
+  cardTitle: "Comp Leave",
+  cardToday: "Today",
+  cardTomorrow: "Tomorrow",
+  cardCompAm: "Morning comp leave!",
+  cardCompPm: "Afternoon comp leave!",
+  cardCompAll: "All-day comp leave!",
+  cardNoComp: "No comp leave",
+  cardValueAm: "AM off",
+  cardValuePm: "PM off",
+  cardValueAll: "All day off",
+  cardValueNone: "No leave",
+  cardSummary: (today, tomorrow) => `${today} · ${tomorrow}`,
 };
 
 export function words(lang: Lang = currentLang()): Words {

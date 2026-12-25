@@ -35,6 +35,7 @@ import {
   type Store,
   type Usage,
 } from "./model";
+import { publishCard } from "./card";
 import { attachStats, drawStats } from "./stats";
 import { parseOvertimeTask } from "./task";
 
@@ -1237,6 +1238,7 @@ async function reload(): Promise<void> {
     month = monthOf(now);
   }
   store = await load();
+  await publishCard(store);
   document.body.classList.toggle("narrow", nt.context.layout === "narrow");
   let taskToImport = "";
   if (nt.context.task && !autoImported) {
