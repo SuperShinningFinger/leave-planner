@@ -49,14 +49,15 @@ const PAD_X = "var(--nt-card-padding-x, 10px)";
 function buildCard(info: DayInfo, w: Words): Card {
   const accent = info.off ? "var(--nt-color-orange)" : "var(--nt-color-teal)";
   const second = info.off ? "var(--nt-color-pink)" : "var(--nt-color-cyan)";
-  const bg = `background:linear-gradient(135deg,color-mix(in srgb,${accent} 48%,var(--nt-surface)),color-mix(in srgb,${second} 42%,var(--nt-surface)))`;
+  const bg = `background:linear-gradient(135deg,color-mix(in srgb,${accent} 62%,var(--nt-surface)),color-mix(in srgb,${second} 55%,var(--nt-surface)))`;
+  const pill = `background:color-mix(in srgb,${accent} 78%,var(--nt-text));color:var(--nt-surface)`;
   const icon = info.off ? SUN : CLOUD;
   // Stretch into the card's own padding so the gradient fills the whole slot on desktop and phone widgets (1.6+).
-  // Desktop keeps the width-scaled radius; cards.css overrides it to a tiny radius on phone widgets so the
-  // fill covers the host's rounded corners instead of leaving a white crescent.
+  // Desktop keeps the width-scaled radius; cards.css overrides it to a square fill on phone widgets so the
+  // host clips it to its own 20dp radius without leaving a white crescent.
   const html = `<div class="lp-card" style="display:flex;height:100%;min-height:calc(100% + 2 * ${PAD_Y});min-width:0;box-sizing:border-box;font-family:var(--nt-font);container-type:inline-size;margin:calc(-1 * ${PAD_Y}) calc(-1 * ${PAD_X})">` +
-    `<div class="lp-body" style="display:flex;flex:1;flex-direction:column;justify-content:center;min-width:0;box-sizing:border-box;overflow:hidden;gap:1px;padding:calc(${PAD_Y} + 1px) calc(${PAD_X} + 2px);border-radius:9px;border-radius:clamp(9px,8cqw,24px);${bg};color:var(--nt-text)">` +
-    `<span class="lp-label" style="display:flex;align-items:center;gap:clamp(2px,1.6cqw,6px);color:${accent};font-size:10px;font-size:clamp(10px,6cqw,14px);font-weight:700;line-height:1.1;white-space:nowrap">${icon}<span>${escapeHtml(info.label)}</span></span>` +
+    `<div class="lp-body" style="display:flex;flex:1;flex-direction:column;justify-content:center;min-width:0;box-sizing:border-box;overflow:hidden;gap:2px;padding:calc(${PAD_Y} + 1px) calc(${PAD_X} + 2px);border-radius:9px;border-radius:clamp(9px,8cqw,24px);${bg};color:var(--nt-text)">` +
+    `<span class="lp-label" style="display:inline-flex;align-self:flex-start;align-items:center;gap:clamp(2px,1.6cqw,6px);${pill};padding:2px 8px;padding:clamp(2px,1.2cqw,4px) clamp(6px,2.8cqw,10px);border-radius:999px;font-size:10px;font-size:clamp(10px,6cqw,14px);font-weight:800;line-height:1.1;white-space:nowrap">${icon}<span>${escapeHtml(info.label)}</span></span>` +
     `<span class="lp-msg" style="min-width:0;font-size:13px;font-size:clamp(13px,8cqw,20px);font-weight:800;line-height:1.15;white-space:nowrap">${escapeHtml(info.message)}</span>` +
     `</div></div>`;
   return {
