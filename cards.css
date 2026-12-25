@@ -1,13 +1,33 @@
-/* Phone home-screen widget: the whole page is one card; stretch past the host
-   padding and use a tighter corner so no white frame peeks through. */
+/* Phone home-screen widget: the widget itself has a 20dp rounded background and
+   our HTML is drawn as a transparent picture on top of it. Extend past the host
+   padding and match/exceed its 20dp corner so no white edge shows. */
 @media (max-height: 100px) {
   .lp-card {
-    margin: -16px -16px !important;
-    min-height: calc(100% + 32px) !important;
+    margin: -24px -24px !important;
+    min-height: calc(100% + 48px) !important;
   }
 
   .lp-body {
-    border-radius: 9px !important;
-    padding: 10px 14px !important;
+    border-radius: 22px !important;
+    padding: 10px 16px !important;
+  }
+}
+
+/* Short 1x2 widget: switch to one compact line so the text is not squashed. */
+@media (max-height: 64px) {
+  .lp-body {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    padding: 6px 12px !important;
+  }
+
+  .lp-label {
+    font-size: 10px !important;
+  }
+
+  .lp-msg {
+    font-size: 11px !important;
   }
 }
