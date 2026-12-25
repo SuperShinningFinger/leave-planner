@@ -1,6 +1,6 @@
 /* Phone home-screen widget: the widget itself has a 20dp rounded background and
    our HTML is drawn as a transparent picture on top of it. Extend past the host
-   padding and match/exceed its 20dp corner so no white edge shows. */
+   padding and leave the corner radius to the host clip so no white crescent shows. */
 @media (max-height: 100px) {
   .lp-card {
     margin: -24px -24px !important;
@@ -8,7 +8,7 @@
   }
 
   .lp-body {
-    border-radius: 22px !important;
+    border-radius: 0 !important;
     padding: 10px 16px !important;
   }
 }

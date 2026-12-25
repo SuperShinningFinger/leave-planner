@@ -42,8 +42,8 @@ const ICON_SIZE = "flex:none;width:10px;height:10px;width:clamp(10px,4cqw,20px);
 const SUN = `<svg viewBox="0 0 24 24" aria-hidden="true" style="${ICON_SIZE}"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 const CLOUD = `<svg viewBox="0 0 24 24" aria-hidden="true" style="${ICON_SIZE}"><path d="M6 18h11.5a3.5 3.5 0 0 0 .3-7 5.5 5.5 0 0 0-10.6-1.5A4.3 4.3 0 0 0 6 18z" fill="currentColor"/></svg>`;
 
-const PAD_Y = "var(--nt-card-padding-y, 8px)";
-const PAD_X = "var(--nt-card-padding-x, 10px)";
+const PAD_Y = "var(--nt-card-padding-y, 16px)";
+const PAD_X = "var(--nt-card-padding-x, 16px)";
 
 /** Inline styles only, so the card needs no `cards.css` and stays compatible with API 1.0 declarations. */
 function buildCard(info: DayInfo, w: Words): Card {
@@ -52,8 +52,10 @@ function buildCard(info: DayInfo, w: Words): Card {
   const bg = `background:linear-gradient(135deg,color-mix(in srgb,${accent} 48%,var(--nt-surface)),color-mix(in srgb,${second} 42%,var(--nt-surface)))`;
   const icon = info.off ? SUN : CLOUD;
   // Stretch into the card's own padding so the gradient fills the whole slot on desktop and phone widgets (1.6+).
+  // No border-radius on the fill: the host clips the card to its own rounded corners. Setting a radius here
+  // leaves a white crescent of the host background at the four corners (visible on vivo / Android widgets).
   const html = `<div class="lp-card" style="display:flex;height:100%;min-height:calc(100% + 2 * ${PAD_Y});min-width:0;box-sizing:border-box;font-family:var(--nt-font);container-type:inline-size;margin:calc(-1 * ${PAD_Y}) calc(-1 * ${PAD_X})">` +
-    `<div class="lp-body" style="display:flex;flex:1;flex-direction:column;justify-content:center;min-width:0;box-sizing:border-box;overflow:hidden;gap:1px;padding:calc(${PAD_Y} + 1px) calc(${PAD_X} + 2px);border-radius:9px;border-radius:clamp(9px,8cqw,24px);${bg};color:var(--nt-text)">` +
+    `<div class="lp-body" style="display:flex;flex:1;flex-direction:column;justify-content:center;min-width:0;box-sizing:border-box;overflow:hidden;gap:1px;padding:calc(${PAD_Y} + 1px) calc(${PAD_X} + 2px);${bg};color:var(--nt-text)">` +
     `<span class="lp-label" style="display:flex;align-items:center;gap:clamp(2px,1.6cqw,6px);color:${accent};font-size:10px;font-size:clamp(10px,6cqw,14px);font-weight:700;line-height:1.1;white-space:nowrap">${icon}<span>${escapeHtml(info.label)}</span></span>` +
     `<span class="lp-msg" style="min-width:0;font-size:13px;font-size:clamp(13px,8cqw,20px);font-weight:800;line-height:1.15;white-space:nowrap">${escapeHtml(info.message)}</span>` +
     `</div></div>`;
