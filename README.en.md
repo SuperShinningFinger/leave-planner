@@ -1,7 +1,7 @@
 # Leave Planner
 [简体中文](README.md)
 Plan overtime, comp leave, leave, late arrivals and absences on a calendar. Each overtime entry is one half-day credit; only Unused entries can be spent. Both comp leave and leave create a task due on the day, can be cancelled together with that task, and let you recreate the task if you delete it in NextTodo.
-A plugin card shows today's and tomorrow's comp leave in phone widgets, the desktop menu bar panel and desktop widgets, such as "Afternoon comp leave!".
+Two plugin cards, for today and tomorrow, show your comp leave in phone home-screen widgets, the desktop menu bar panel and desktop widgets, such as "Today Afternoon off!" or "Tomorrow No leave". Peach Sunshine marks days off, Mint Breeze marks days with none, and both follow the app's theme and language.
 
 ## How to use
 
@@ -11,7 +11,7 @@ A plugin card shows today's and tomorrow's comp leave in phone widgets, the desk
 4. Comp leave and leave are recorded for a morning or afternoon and bound to an available credit. Both create a task due that day (due date only). Cancelling deletes its task and returns the credit; if the task is deleted in NextTodo, the record offers "Create task" to make a new one.
 5. One entry per half day: late arrivals and absences are unique per date and half day, and comp leave / leave stay mutually exclusive. Duplicates are blocked with a hint.
 6. In Statistics, filter every event by type, status, date range and keyword, and see credit totals. "Archive now" sets Unused and Unapplied entries to Expired; "Clear all events" deletes every record and related task after confirmation and cannot be undone.
-7. To see the card, add the "Plugin card" widget on your phone and pick this plugin, or open the "Plugin card" view in the desktop menu bar panel / desktop widget. It follows the app's theme, light or dark, and language.
+7. To see the cards, add the "Plugin card" widget on your phone and pick this plugin, or open the "Plugin card" view in the desktop menu bar panel / desktop widget. The background keeps the cards in sync; they also follow the app's theme, light or dark, and language. If a phone widget still shows the old style after an update, remove and re-add it.
 
 ## Permissions
 
