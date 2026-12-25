@@ -1,6 +1,6 @@
 /* Phone home-screen widget: the widget itself has a 20dp rounded background and
    our HTML is drawn as a transparent picture on top of it. Extend past the host
-   padding and use a tiny radius so the fill covers the host's rounded corners
+   padding and shrink the radius so the fill covers the host's rounded corners
    instead of leaving a white crescent at the four corners. */
 @media (max-height: 100px) {
   .lp-card {
@@ -11,13 +11,6 @@
   .lp-body {
     border-radius: 2px !important;
     padding: 10px 16px !important;
-  }
-}
-
-/* Narrow containers are phone widgets even when the media query above does not match. */
-@container (max-width: 250px) {
-  .lp-body {
-    border-radius: 2px !important;
   }
 }
 

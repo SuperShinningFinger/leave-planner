@@ -7,6 +7,7 @@
   "author": { "name": "Myisking" },
   "version": "1.0.0",
   "api": "1.5",
+  "background": "background.html",
   "cards": { "css": "cards.css" },
   "categories": ["tool", "stats"],
   "icon": "icon.svg",
