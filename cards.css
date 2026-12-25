@@ -36,3 +36,13 @@
     font-size: 14px !important;
   }
 }
+
+@media (max-height: 200px) and (min-aspect-ratio: 13 / 10) {
+  .lp-msg {
+    display: none !important;
+  }
+
+  .lp-msg-short {
+    display: inline !important;
+  }
+}
