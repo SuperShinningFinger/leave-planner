@@ -1,34 +1,36 @@
-/* Phone home-screen widget: the widget itself has a 20dp rounded background and
-   our HTML is drawn as a transparent picture on top of it. Extend past the host
-   padding and shrink the radius so the fill covers the host's rounded corners
-   instead of leaving a white crescent at the four corners. */
-@media (max-height: 100px) {
+/* Phone home-screen widgets: the whole WebView is one card, sized to the widget itself.
+   The host draws a 20dp rounded background and clips our transparent picture to that same
+   radius. Stretch past the body's 12px/14px padding and leave the fill square so no white
+   crescent of the host background shows at the four corners. Desktop cards are rendered
+   inside the app page, whose viewport is far taller, so none of these rules apply there. */
+@media (max-height: 200px) {
   .lp-card {
-    margin: -24px -24px !important;
-    min-height: calc(100% + 48px) !important;
+    margin: -32px !important;
+    min-height: calc(100% + 64px) !important;
   }
 
   .lp-body {
-    border-radius: 2px !important;
+    border-radius: 0 !important;
     padding: 10px 16px !important;
   }
 }
 
-/* Short 1x2 widget: switch to one compact line so the text is not squashed. */
-@media (max-height: 64px) {
+/* Short 1x2 / 2x1 widget (about twice as wide as tall): one compact line instead of two
+   lines squeezed together. 2x2 and 1x1 are roughly square and keep the two-line layout. */
+@media (max-height: 200px) and (min-aspect-ratio: 13 / 10) {
   .lp-body {
     flex-direction: row !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 4px !important;
+    gap: 6px !important;
     padding: 6px 12px !important;
   }
 
   .lp-label {
-    font-size: 10px !important;
+    font-size: 12px !important;
   }
 
   .lp-msg {
-    font-size: 11px !important;
+    font-size: 14px !important;
   }
 }
