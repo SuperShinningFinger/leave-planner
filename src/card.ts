@@ -34,19 +34,19 @@ function dayInfo(store: Store, date: string, label: string, w: Words): DayInfo {
   return { label, message: w.cardNoComp, value: w.cardValueNone, off: false };
 }
 
-const SUN = `<svg viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:20px;height:20px"><circle cx="12" cy="12" r="4.5" fill="var(--nt-surface)"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="var(--nt-surface)" stroke-width="2" stroke-linecap="round"/></svg>`;
-const CLOUD = `<svg viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:20px;height:20px"><path d="M6 18h11.5a3.5 3.5 0 0 0 .3-7 5.5 5.5 0 0 0-10.6-1.5A4.3 4.3 0 0 0 6 18z" fill="var(--nt-outline-variant, var(--nt-surface-container))"/></svg>`;
+const SUN = `<svg viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:20px;height:20px"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const CLOUD = `<svg viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:20px;height:20px"><path d="M6 18h11.5a3.5 3.5 0 0 0 .3-7 5.5 5.5 0 0 0-10.6-1.5A4.3 4.3 0 0 0 6 18z" fill="currentColor"/></svg>`;
 
 /** Inline styles only, so the card needs no `cards.css` and stays compatible with API 1.0 declarations. */
 function row(info: DayInfo): string {
-  const bg = info.off
-    ? "background:linear-gradient(135deg,var(--nt-chart-1),var(--nt-chart-4));color:var(--nt-surface)"
-    : "background:var(--nt-surface-container);color:var(--nt-text-variant)";
+  const accent = info.off ? "var(--nt-color-orange)" : "var(--nt-color-teal)";
+  const second = info.off ? "var(--nt-color-pink)" : "var(--nt-color-cyan)";
+  const bg = `background:linear-gradient(135deg,color-mix(in srgb,${accent} 32%,var(--nt-surface)),color-mix(in srgb,${second} 32%,var(--nt-surface)))`;
   const icon = info.off ? SUN : CLOUD;
-  return `<div style="display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 12px;border-radius:var(--nt-radius-button,12px);${bg}">` +
-    `<span style="flex:none;font-size:.8em;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--nt-press)">${escapeHtml(info.label)}</span>` +
+  return `<div style="display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 12px;border-radius:var(--nt-radius-button,12px);${bg};color:var(--nt-text)">` +
+    `<span style="flex:none;font-size:.8em;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--nt-surface);color:${accent}">${escapeHtml(info.label)}</span>` +
     `<span style="flex:1;font-weight:700;font-size:1em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(info.message)}</span>` +
-    `${icon}</div>`;
+    `<span style="flex:none;color:${accent}">${icon}</span></div>`;
 }
 
 function buildCard(store: Store): Card {
