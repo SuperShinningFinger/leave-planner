@@ -1,8 +1,6 @@
 /* Phone home-screen widgets: the whole WebView is one card, sized to the widget itself.
-   The host draws a 20dp rounded background and clips our transparent picture to that same
-   radius. Stretch past the body's 12px/14px padding and leave the fill square so no white
-   crescent of the host background shows at the four corners. Desktop cards are rendered
-   inside the app page, whose viewport is far taller, so none of these rules apply there. */
+   The card's inline styles already stretch past the host padding and use a tiny radius on
+   narrow slots, so only the short 1x2 / 2x1 layout needs a rule here. */
 @media (max-height: 200px) {
   .lp-card {
     margin: -32px !important;
@@ -11,23 +9,16 @@
 
   .lp-body {
     border-radius: 0 !important;
-    padding: 10px 16px !important;
   }
 }
 
-/* Short 1x2 / 2x1 widget (about twice as wide as tall): one compact line instead of two
-   lines squeezed together. 2x2 and 1x1 are roughly square and keep the two-line layout. */
 @media (max-height: 200px) and (min-aspect-ratio: 13 / 10) {
   .lp-body {
     flex-direction: row !important;
-    align-items: center !important;
-    justify-content: center !important;
     gap: 6px !important;
-    padding: 6px 12px !important;
   }
 
   .lp-label {
-    align-self: center !important;
     font-size: 12px !important;
     padding: 2px 6px !important;
   }

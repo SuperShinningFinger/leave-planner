@@ -40,9 +40,6 @@ function dayInfo(store: Store, date: string, label: string, w: Words): DayInfo {
 }
 
 
-const PAD_Y = "var(--nt-card-padding-y, 8px)";
-const PAD_X = "var(--nt-card-padding-x, 10px)";
-
 /** Inline styles only, so the card needs no `cards.css` and stays compatible with API 1.0 declarations. */
 function buildCard(info: DayInfo, w: Words): Card {
   const accent = info.off ? "var(--nt-color-orange)" : "var(--nt-color-teal)";
@@ -52,14 +49,17 @@ function buildCard(info: DayInfo, w: Words): Card {
   // The full English sentence is too long for phone widgets; its short form stays clear
   // while title/value/text keep the complete wording for screen readers.
   const en = currentLang() === "en";
-  // Stretch into the card's own padding so the gradient fills the whole slot on desktop and phone widgets (1.6+).
-  // Desktop keeps the width-scaled radius; cards.css overrides it to a square fill on phone widgets so the
-  // host clips it to its own 20dp radius without leaving a white crescent.
-  const html = `<div class="lp-card" style="display:flex;height:100%;min-height:calc(100% + 2 * ${PAD_Y});min-width:0;box-sizing:border-box;font-family:var(--nt-font);container-type:inline-size;margin:calc(-1 * ${PAD_Y}) calc(-1 * ${PAD_X})">` +
-    `<div class="lp-body" style="display:flex;flex:1;flex-direction:column;justify-content:center;min-width:0;box-sizing:border-box;overflow:hidden;gap:2px;padding:calc(${PAD_Y} + 1px) calc(${PAD_X} + 2px);border-radius:9px;border-radius:clamp(9px,8cqw,24px);${bg};color:var(--nt-text)">` +
-    `<span class="lp-label" style="display:inline-flex;align-self:flex-start;align-items:center;${pill};padding:2px 8px;padding:clamp(2px,1.2cqw,4px) clamp(6px,3cqw,12px);border-radius:999px;font-size:10px;font-size:clamp(10px,6cqw,14px);font-weight:800;line-height:1.1;white-space:nowrap">${escapeHtml(info.label)}</span>` +
-    `<span class="lp-msg" style="${en ? "display:none;" : ""}min-width:0;font-size:13px;font-size:clamp(13px,8cqw,20px);font-weight:800;line-height:1.15;white-space:nowrap">${escapeHtml(info.message)}</span>` +
-    `<span class="lp-msg-short" style="${en ? "" : "display:none;"}min-width:0;font-size:13px;font-size:clamp(13px,8cqw,20px);font-weight:800;line-height:1.15;white-space:nowrap">${escapeHtml(info.shortMessage)}</span>` +
+  // All sizing is inline so the card adapts on its own: phone widgets cache cards.css by
+  // package ID, while the HTML arrives with each card update. The fill stretches past the
+  // host padding on both desktop and phone; the radius scales with the container width so
+  // narrow phone slots stay square (the host clips them to 20dp, no white crescent) while
+  // wide desktop slots stay rounded.
+  const text = `min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-weight:800;line-height:1.15;white-space:nowrap`;
+  const html = `<div class="lp-card" style="display:flex;height:100%;min-width:0;box-sizing:border-box;font-family:var(--nt-font);container-type:inline-size;margin:-32px;min-height:calc(100% + 64px)">` +
+    `<div class="lp-body" style="display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;box-sizing:border-box;overflow:hidden;gap:2px;padding:clamp(10px,5cqw,18px) clamp(14px,8cqw,24px);border-radius:2px;border-radius:clamp(2px,calc(22cqw - 38px),24px);${bg};color:var(--nt-text)">` +
+    `<span class="lp-label" style="display:inline-flex;align-items:center;${pill};padding:2px 8px;padding:clamp(2px,1.2cqw,4px) clamp(6px,3cqw,12px);border-radius:999px;font-size:10px;font-size:clamp(10px,6cqw,14px);font-weight:800;line-height:1.1;white-space:nowrap">${escapeHtml(info.label)}</span>` +
+    `<span class="lp-msg" style="${en ? "display:none;" : ""}${text};font-size:13px;font-size:clamp(13px,8cqw,20px)">${escapeHtml(info.message)}</span>` +
+    `<span class="lp-msg-short" style="${en ? "" : "display:none;"}${text};font-size:13px;font-size:clamp(13px,8cqw,20px)">${escapeHtml(info.shortMessage)}</span>` +
     `</div></div>`;
   return {
     title: `${w.cardTitle} · ${info.label}`,
