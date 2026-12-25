@@ -1,0 +1,13 @@
+/* Phone home-screen widget: the whole page is one card; stretch past the host
+   padding and use a tighter corner so no white frame peeks through. */
+@media (max-height: 100px) {
+  .lp-card {
+    margin: -16px -16px !important;
+    min-height: calc(100% + 32px) !important;
+  }
+
+  .lp-body {
+    border-radius: 9px !important;
+    padding: 10px 14px !important;
+  }
+}
