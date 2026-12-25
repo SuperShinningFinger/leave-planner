@@ -53,7 +53,7 @@ function buildCard(info: DayInfo, w: Words): Card {
   const icon = info.off ? SUN : CLOUD;
   // Stretch into the card's own padding so the gradient fills the whole slot on desktop and phone widgets (1.6+).
   const html = `<div style="display:flex;height:100%;min-height:calc(100% + 2 * ${PAD_Y});min-width:0;box-sizing:border-box;font-family:var(--nt-font);container-type:inline-size;margin:calc(-1 * ${PAD_Y}) calc(-1 * ${PAD_X})">` +
-    `<div style="display:flex;flex:1;flex-direction:column;justify-content:center;min-width:0;box-sizing:border-box;overflow:hidden;gap:1px;padding:calc(${PAD_Y} + 1px) calc(${PAD_X} + 2px);border-radius:var(--nt-radius-button,10px);${bg};color:var(--nt-text)">` +
+    `<div style="display:flex;flex:1;flex-direction:column;justify-content:center;min-width:0;box-sizing:border-box;overflow:hidden;gap:1px;padding:calc(${PAD_Y} + 1px) calc(${PAD_X} + 2px);border-radius:9px;border-radius:clamp(9px,8cqw,24px);${bg};color:var(--nt-text)">` +
     `<span style="display:flex;align-items:center;gap:clamp(2px,1.6cqw,6px);color:${accent};font-size:10px;font-size:clamp(10px,6cqw,14px);font-weight:700;line-height:1.1;white-space:nowrap">${icon}<span>${escapeHtml(info.label)}</span></span>` +
     `<span style="min-width:0;font-size:13px;font-size:clamp(13px,8cqw,20px);font-weight:800;line-height:1.15;white-space:nowrap">${escapeHtml(info.message)}</span>` +
     `</div></div>`;
