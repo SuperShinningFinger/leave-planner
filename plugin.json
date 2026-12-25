@@ -5,7 +5,7 @@
     "en": "Plan overtime, comp leave, leave, late and absences on a calendar with auto tasks"
   },
   "author": { "name": "Myisking" },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "api": "1.5",
   "background": "background.html",
   "cards": { "css": "cards.css" },
