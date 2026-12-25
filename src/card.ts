@@ -1,10 +1,11 @@
 import type { Card } from "@nexttodo/plugin";
-import { shiftDays, today } from "./dates";
+import { localDate, shiftDays, today } from "./dates";
 import { currentLang, words, type Words } from "./i18n";
 import type { Store } from "./model";
 
 const CARD_TODAY = "comp-today";
 const CARD_TOMORROW = "comp-tomorrow";
+const CARD_COUNTDOWN = "comp-countdown";
 const LEGACY_CARD = "comp-days";
 
 function escapeHtml(value: string): string {
@@ -25,7 +26,14 @@ interface DayInfo {
   shortMessage: string;
   readable: string;
   value: string;
-  off: boolean;
+  accent: string;
+  second: string;
+  countdown?: boolean;
+  bodySize?: string;
+  parts?: [string, string];
+  countParts?: [string, string, string];
+  shortParts?: [string, string, string];
+  numScale?: string;
 }
 
 function dayInfo(store: Store, date: string, label: string, w: Words): DayInfo {
@@ -33,48 +41,114 @@ function dayInfo(store: Store, date: string, label: string, w: Words): DayInfo {
   const am = slots.includes("am");
   const pm = slots.includes("pm");
   const join = (msg: string) => (currentLang() === "en" ? `${label}: ${msg.charAt(0).toLowerCase()}${msg.slice(1)}` : `${label}${msg}`);
-  if (am && pm) return { label, message: w.cardCompAll, shortMessage: w.cardShortAll, readable: join(w.cardCompAll), value: w.cardValueAll, off: true };
-  if (am) return { label, message: w.cardCompAm, shortMessage: w.cardShortAm, readable: join(w.cardCompAm), value: w.cardValueAm, off: true };
-  if (pm) return { label, message: w.cardCompPm, shortMessage: w.cardShortPm, readable: join(w.cardCompPm), value: w.cardValuePm, off: true };
-  return { label, message: w.cardNoComp, shortMessage: w.cardShortNone, readable: join(w.cardNoComp), value: w.cardValueNone, off: false };
+  const accent = "var(--nt-color-orange)";
+  const second = "var(--nt-color-pink)";
+  if (am && pm) return { label, message: w.cardCompAll, shortMessage: w.cardShortAll, readable: join(w.cardCompAll), value: w.cardValueAll, accent, second };
+  if (am) return { label, message: w.cardCompAm, shortMessage: w.cardShortAm, readable: join(w.cardCompAm), value: w.cardValueAm, accent, second };
+  if (pm) return { label, message: w.cardCompPm, shortMessage: w.cardShortPm, readable: join(w.cardCompPm), value: w.cardValuePm, accent, second };
+  return { label, message: w.cardNoComp, shortMessage: w.cardShortNone, readable: join(w.cardNoComp), value: w.cardValueNone, accent: "var(--nt-color-teal)", second: "var(--nt-color-cyan)" };
+}
+
+function shortDate(date: string, lang: "zh" | "en"): string {
+  const [, m, d] = date.split("-").map(Number);
+  if (lang === "en") return `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]} ${d}`;
+  return `${m}月${d}日`;
+}
+
+/** Split the countdown tail so the day number can be shown larger than the surrounding words. */
+function countdownParts(tail: string, days: number, emoji: string): [string, string, string] {
+  const match = days > 0 ? tail.match(/^([^\d]*)(\d+)(.*)$/) : null;
+  if (match) return [match[1], match[2], match[3]];
+  const whole = tail.replace(emoji, "").trim();
+  return ["", whole, ` ${emoji}`];
+}
+
+/** How close the next comp leave is decides both the gradient and the face. */
+function countdownInfo(store: Store, from: string, w: Words): DayInfo {
+  const lang = currentLang();
+  const upcoming = store.usages
+    .filter((entry) => entry.type === "comp" && entry.date >= from)
+    .map((entry) => entry.date)
+    .sort();
+  if (!upcoming.length) {
+    return {
+      label: w.cardCountdownLabel,
+      message: w.cardCountdownNone,
+      shortMessage: w.cardCountdownNone,
+      readable: w.cardCountdownNoneFull,
+      value: w.cardCountdownNone,
+      accent: "var(--nt-color-gray)",
+      second: "var(--nt-color-blue)",
+      countdown: true,
+      bodySize: "clamp(10px,min(12cqw,28cqh),20px)",
+    };
+  }
+  const date = upcoming[0];
+  const days = Math.round((localDate(date).getTime() - localDate(from).getTime()) / 86400000);
+  const label = shortDate(date, lang);
+  const compact = `${Number(date.split("-")[1])}/${Number(date.split("-")[2])}`;
+  const emoji = days === 0 ? "🎉" : days <= 2 ? "😆" : days <= 7 ? "😊" : days <= 30 ? "😌" : "🌙";
+  const accent = days <= 2 ? "var(--nt-color-orange)" : days <= 7 ? "var(--nt-color-amber)" : days <= 30 ? "var(--nt-color-teal)" : "var(--nt-color-indigo)";
+  const second = days <= 2 ? "var(--nt-color-pink)" : days <= 7 ? "var(--nt-color-yellow)" : days <= 30 ? "var(--nt-color-cyan)" : "var(--nt-color-blue)";
+  const tail = w.cardCountdownMessage("", days, emoji).replace(/^ · /, "");
+  const displayTail = days === 0 ? (lang === "en" ? `Today ${emoji}` : `今天 ${emoji}`) : tail;
+  const shortRaw = w.cardCountdownShort(compact, days, emoji);
+  const sep = shortRaw.indexOf(" · ");
+  const shortHead = sep >= 0 ? shortRaw.slice(0, sep + 3) : "";
+  const shortTail = sep >= 0 ? shortRaw.slice(sep + 3) : shortRaw;
+  const shortNum = countdownParts(shortTail, days, emoji);
+  return {
+    label: w.cardCountdownLabel,
+    message: w.cardCountdownMessage(label, days, emoji),
+    parts: [label, displayTail],
+    countParts: countdownParts(displayTail, days, emoji),
+    shortParts: [shortHead + shortNum[0], shortNum[1], shortNum[2]],
+    numScale: days >= 100 ? "1.05em" : days >= 10 ? "1.1em" : "1.55em",
+    shortMessage: shortRaw,
+    readable: w.cardCountdownFull(label, days, emoji),
+    value: days === 0 ? emoji : lang === "en" ? `${days}d ${emoji}` : `还有${days}天 ${emoji}`,
+    accent,
+    second,
+    countdown: true,
+    bodySize: "clamp(10px,min(12cqw,28cqh),20px)",
+  };
 }
 
 
-/** Inline styles only, so the card needs no `cards.css` and stays compatible with API 1.0 declarations. */
+/** Card HTML uses classes with all responsive rules in cards.css: NextTodo strips <style>
+ *  tags from card HTML, so inline style blocks never reach the phone widget or desktop card. */
 function buildCard(info: DayInfo, w: Words): Card {
-  const accent = info.off ? "var(--nt-color-orange)" : "var(--nt-color-teal)";
-  const second = info.off ? "var(--nt-color-pink)" : "var(--nt-color-cyan)";
+  const { accent, second } = info;
   const bg = `background:linear-gradient(135deg,color-mix(in srgb,${accent} 52%,var(--nt-surface)),color-mix(in srgb,${second} 45%,var(--nt-surface)))`;
   const pill = `background:var(--nt-surface);color:${accent}`;
   // The full English sentence is too long for phone widgets; its short form stays clear
   // while title/value/text keep the complete wording for screen readers.
-  const en = currentLang() === "en";
-  // All sizing is inline so the card adapts on its own: phone widgets cache cards.css by
-  // package ID, while the HTML arrives with each card update. The fill stretches past the
-  // host padding on both desktop and phone; the radius scales with the container width so
-  // narrow phone slots stay square (the host clips them to 20dp, no white crescent) while
-  // wide desktop slots stay rounded.
-  const text = `min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-weight:800;line-height:1.15;white-space:nowrap`;
-  // The background layer stretches past the host padding (so phone widgets have no white
-  // crescent), while the content layer pulls the same amount back in. That keeps the text
-  // centred inside the visible slot even in very short desktop menu-bar cards (~35px tall).
-  // Font sizes use both container width and height so a short card never clips its lines.
-  const html = `<div class="lp-card" style="position:relative;display:flex;height:100%;min-height:calc(100% + 24px);min-width:0;box-sizing:border-box;font-family:var(--nt-font);container-type:inline-size;margin:-12px">` +
-    `<div class="lp-bg" style="position:absolute;inset:0;box-sizing:border-box;border-radius:9px;border-radius:clamp(9px,8cqw,24px);${bg}"></div>` +
-    `<div class="lp-body" style="position:relative;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;box-sizing:border-box;overflow:hidden;gap:1px;margin:12px;height:calc(100% - 24px);padding:clamp(1px,1cqw,10px) clamp(8px,4cqw,20px);container-type:size;color:var(--nt-text)">` +
-    `<span class="lp-label" style="display:inline-flex;align-items:center;${pill};padding:2px 8px;padding:clamp(1px,1cqw,3px) clamp(6px,3cqw,12px);border-radius:999px;font-size:9px;font-size:clamp(9px,min(8cqw,20cqh),14px);font-weight:800;line-height:1.1;white-space:nowrap">${escapeHtml(info.label)}</span>` +
-    `<span class="lp-msg" style="${en ? "display:none;" : ""}${text};font-size:11px;font-size:clamp(11px,min(11cqw,30cqh),22px)">${escapeHtml(info.message)}</span>` +
-    `<span class="lp-msg-short" style="${en ? "" : "display:none;"}${text};font-size:11px;font-size:clamp(11px,min(11cqw,30cqh),22px)">${escapeHtml(info.shortMessage)}</span>` +
+  const shortFirst = currentLang() === "en" && !info.countdown;
+  const numColor = `color:color-mix(in srgb,${accent} 72%,var(--nt-text))`;
+  const dayNumStyle = `font-size:${info.numScale || "1.5em"};font-weight:900;line-height:.9;font-variant-numeric:tabular-nums;${numColor}`;
+  const shortNumStyle = `font-size:1.35em;font-weight:900;line-height:.9;font-variant-numeric:tabular-nums;${numColor}`;
+  const msgHtml = info.countParts
+    ? `<span class="lp-date">${escapeHtml(info.parts![0])}</span><span class="lp-tail">${escapeHtml(info.countParts[0])}<span class="lp-days-num" style="${dayNumStyle}">${escapeHtml(info.countParts[1])}</span>${escapeHtml(info.countParts[2])}</span>`
+    : escapeHtml(info.message);
+  const shortHtml = info.shortParts
+    ? `${escapeHtml(info.shortParts[0])}<span class="lp-days-num lp-short-num" style="${shortNumStyle}">${escapeHtml(info.shortParts[1])}</span>${escapeHtml(info.shortParts[2])}`
+    : escapeHtml(info.shortMessage);
+  const html = `<div class="lp-card${currentLang() === "en" ? " lp-en" : ""}">` +
+    `<div class="lp-bg" style="${bg}"></div>` +
+    `<div class="lp-body${info.countdown ? " lp-countdown" : ""}">` +
+    `<span class="lp-label" style="color:${accent}"><span class="lp-pill" style="${pill}">${escapeHtml(info.label)}</span></span>` +
+    `<span class="lp-msg"${shortFirst ? ' style="display:none"' : ""}>${msgHtml}</span>` +
+    `<span class="lp-msg-short"${shortFirst ? ' style="display:inline"' : ""}>${shortHtml}</span>` +
     `</div></div>`;
   return {
-    title: `${w.cardTitle} · ${info.label}`,
+    title: info.label === w.cardCountdownLabel ? `${w.cardTitle} · ${w.cardCountdown}` : `${w.cardTitle} · ${info.label}`,
     value: info.value,
     text: info.readable,
     html,
   };
 }
 
-/** Publish two separate cards for today and tomorrow (API 1.5+; silently skipped on older apps). */
+/** Publish separate cards for today, tomorrow and the next comp-leave countdown (API 1.5+). */
 export async function publishCard(store: Store): Promise<void> {
   const cards = nt.cards as { set(name: string, card: Card | null): Promise<void>; list(): Promise<{ name: string; card: Card }[]> } | undefined;
   if (!cards?.set) return;
@@ -83,6 +157,7 @@ export async function publishCard(store: Store): Promise<void> {
   const next: [string, Card][] = [
     [CARD_TODAY, buildCard(dayInfo(store, now, w.cardToday, w), w)],
     [CARD_TOMORROW, buildCard(dayInfo(store, shiftDays(now, 1), w.cardTomorrow, w), w)],
+    [CARD_COUNTDOWN, buildCard(countdownInfo(store, now, w), w)],
   ];
   try {
     const existing = await cards.list();

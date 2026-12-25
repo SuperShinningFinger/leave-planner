@@ -187,6 +187,13 @@ export interface Words {
   cardValueAll: string;
   cardValueNone: string;
   cardSummary: (today: string, tomorrow: string) => string;
+  cardCountdown: string;
+  cardCountdownLabel: string;
+  cardCountdownNone: string;
+  cardCountdownNoneFull: string;
+  cardCountdownMessage: (date: string, days: number, emoji: string) => string;
+  cardCountdownShort: (date: string, days: number, emoji: string) => string;
+  cardCountdownFull: (date: string, days: number, emoji: string) => string;
 }
 
 const zh: Words = {
@@ -372,6 +379,15 @@ const zh: Words = {
   cardValueAll: "全天调休",
   cardValueNone: "暂无调休",
   cardSummary: (today, tomorrow) => `${today}；${tomorrow}`,
+  cardCountdown: "倒计时",
+  cardCountdownLabel: "距离下次调休",
+  cardCountdownNone: "暂无安排 😴",
+  cardCountdownNoneFull: "暂无下次调休安排 😴",
+  cardCountdownMessage: (date, days, emoji) => days === 0 ? `${date} · 就是今天 ${emoji}` : `${date} · 还有${days}天 ${emoji}`,
+  cardCountdownShort: (date, days, emoji) => days === 0 ? `今天 ${emoji}` : `${date} · 还有${days}天${emoji}`,
+  cardCountdownFull: (date, days, emoji) => days === 0
+    ? `距离下次调休（${date}）就是今天${emoji}`
+    : `距离下次调休（${date}）还有${days}天${emoji}`,
 };
 
 const en: Words = {
@@ -557,6 +573,15 @@ const en: Words = {
   cardValueAll: "All day off",
   cardValueNone: "No leave",
   cardSummary: (today, tomorrow) => `${today} · ${tomorrow}`,
+  cardCountdown: "Countdown",
+  cardCountdownLabel: "Next off",
+  cardCountdownNone: "None yet 😴",
+  cardCountdownNoneFull: "No upcoming comp leave 😴",
+  cardCountdownMessage: (date, days, emoji) => days === 0 ? `${date} · Today ${emoji}` : `${date} · ${days}d to go ${emoji}`,
+  cardCountdownShort: (date, days, emoji) => days === 0 ? `Today ${emoji}` : `${date} · ${days}d ${emoji}`,
+  cardCountdownFull: (date, days, emoji) => days === 0
+    ? `Comp leave today (${date}) ${emoji}`
+    : `${days} days to comp leave (${date}) ${emoji}`,
 };
 
 export function words(lang: Lang = currentLang()): Words {

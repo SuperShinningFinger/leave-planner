@@ -1,14 +1,204 @@
-/* Phone home-screen widgets: the whole WebView is one card, sized to the widget itself.
-   The inline styles already adapt the content to any slot height; here we only stretch the
-   background further past the host padding and switch 1x2 / 2x1 widgets to a single line. */
-@media (max-height: 200px) {
-  .lp-card {
-    margin: -32px !important;
-    min-height: calc(100% + 64px) !important;
+/* Cards are drawn in a shadow root with this stylesheet, and NextTodo strips <style> tags
+   from card HTML, so every responsive rule lives here. The host clips the corners and has
+   12px/14px of padding (--nt-card-padding-y/x); the background reaches into that padding
+   while the content pulls the same amount back in. */
+.lp-card {
+  position: relative;
+  display: flex;
+  /* A computer's card is as high as its content (desktop.css .plugin-card, guide 卡片:
+     "宽度跟着所在的地方，高度跟着内容"). A square root therefore makes a 2x2-like card,
+     in any column width, without any size field in the Card API. */
+  aspect-ratio: 1 / 1;
+  height: auto;
+  max-height: 100%;
+  min-height: 0;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: var(--nt-font);
+  container-type: inline-size;
+  margin: calc(-1 * var(--nt-card-padding-y, 12px)) calc(-1 * var(--nt-card-padding-x, 14px));
+}
+
+.lp-bg {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  /* No radius of our own: the card (Android's 20dp clip, .group's --r-card,
+     <nt-plugin-card>'s corners) rounds the picture, so no white crescent can show. */
+  border-radius: 0;
+}
+
+.lp-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  gap: clamp(2px, 3cqh, 12px);
+  margin: var(--nt-card-padding-y, 12px) var(--nt-card-padding-x, 14px);
+  height: calc(100% - 2 * var(--nt-card-padding-y, 12px));
+  padding: clamp(1px, 1cqw, 10px) clamp(8px, 4cqw, 20px);
+  container-type: size;
+  color: var(--nt-text);
+}
+
+.lp-countdown {
+  gap: clamp(2px, 3cqh, 12px);
+  padding-left: clamp(2px, 2cqw, 20px);
+  padding-right: clamp(2px, 2cqw, 20px);
+}
+
+.lp-label {
+  display: flex;
+  flex: 0 0 100%;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  font-size: clamp(11px, min(9cqw, 20cqh), 18px);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.lp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  max-width: 100%;
+}
+
+.lp-msg {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3px 6px;
+  min-width: 0;
+  max-width: 100%;
+  /* Let long text wrap instead of being cut off: the launcher may enlarge text
+     (textZoom = fontScale * look.scale) without making the widget any wider. */
+  overflow: visible;
+  white-space: normal;
+  flex-shrink: 1;
+  font-weight: 800;
+  line-height: 1.25;
+  font-size: clamp(12px, min(14cqw, 32cqh), 24px);
+}
+
+.lp-countdown .lp-msg {
+  font-size: clamp(11px, min(13cqw, 30cqh), 22px);
+}
+
+.lp-msg-short {
+  display: none;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: normal;
+  flex-shrink: 1;
+  font-weight: 800;
+  line-height: 1.15;
+  font-size: clamp(11px, min(12cqw, 30cqh), 22px);
+}
+
+.lp-countdown .lp-msg-short {
+  font-size: clamp(10px, min(12cqw, 28cqh), 20px);
+}
+
+.lp-date,
+.lp-tail {
+  display: inline-block;
+}
+
+.lp-days-num {
+  font-weight: 900;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A host that gives the card a fixed, short height: one compact line, label beside the text. */
+@container (max-height: 40px) {
+  .lp-label {
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    font-size: 9px !important;
+    line-height: 1.1 !important;
   }
 
-  .lp-bg {
-    border-radius: 0 !important;
+  .lp-pill {
+    padding: 1px 5px !important;
+  }
+
+  .lp-msg {
+    display: none !important;
+  }
+
+  .lp-msg-short {
+    display: inline !important;
+    font-size: 10px !important;
+  }
+
+  .lp-countdown .lp-msg-short {
+    font-size: 9px !important;
+  }
+
+  .lp-short-num {
+    font-size: 1.3em !important;
+  }
+}
+
+@container (max-height: 18px) {
+  .lp-label {
+    font-size: 7px !important;
+  }
+
+  .lp-pill {
+    padding: 0 3px !important;
+  }
+
+  .lp-msg-short,
+  .lp-countdown .lp-msg-short {
+    font-size: 8px !important;
+    line-height: 1 !important;
+  }
+
+  .lp-short-num {
+    font-size: 1em !important;
+  }
+}
+
+@container (max-height: 40px) and (max-width: 82px) {
+  .lp-label,
+  .lp-msg-short,
+  .lp-countdown .lp-msg-short {
+    font-size: 8px !important;
+    line-height: 1.1 !important;
+  }
+
+  .lp-short-num {
+    font-size: 1.1em !important;
+  }
+}
+
+/* Phone widgets fill the whole WebView, so its height is the widget's height. The root is
+   stretched well past the host padding (32px > 12/14px) so the picture is full bleed even
+   after the launcher's fitXY scaling. */
+@media (max-height: 200px) {
+  .lp-card {
+    aspect-ratio: auto;
+    height: 100%;
+    max-height: none;
+    min-height: calc(100% + 64px);
+    margin: -32px !important;
   }
 
   .lp-body {
@@ -17,6 +207,7 @@
   }
 }
 
+/* Phone 1x2 / 2x1 widgets: one compact line. */
 @media (max-height: 200px) and (min-aspect-ratio: 13 / 10) {
   .lp-body {
     flex-direction: row !important;
@@ -24,25 +215,59 @@
   }
 
   .lp-label {
-    font-size: 11px !important;
-    padding: 2px 5px !important;
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    font-size: clamp(8px, min(7cqw, 30cqh), 9px) !important;
   }
 
-  .lp-msg {
-    font-size: 12px !important;
+  .lp-pill {
+    padding: 1px 5px !important;
   }
 
-  .lp-msg-short {
-    font-size: 12px !important;
-  }
-}
-
-@media (max-height: 200px) and (min-aspect-ratio: 13 / 10) {
   .lp-msg {
     display: none !important;
   }
 
   .lp-msg-short {
     display: inline !important;
+    font-size: clamp(8px, min(7cqw, 30cqh), 10px) !important;
+  }
+
+  .lp-short-num {
+    font-size: 1.15em !important;
+  }
+
+  .lp-countdown .lp-label {
+    display: none !important;
+  }
+
+  .lp-countdown .lp-msg-short {
+    font-size: clamp(8px, min(6.5cqw, 28cqh), 9px) !important;
+  }
+}
+
+/* Phone 2x2 square widgets: label pill above, date above, larger day count and face below.
+   Sizes follow the body's width so a wider emoji font or the launcher's text zoom cannot
+   push the face past the rounded edge. */
+@media (max-height: 200px) and (max-aspect-ratio: 13 / 10) {
+  .lp-countdown .lp-msg {
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    gap: 2px !important;
+    line-height: 1.3 !important;
+    overflow: visible !important;
+    font-size: clamp(13px, min(13cqw, 24cqh), 20px) !important;
+  }
+
+  .lp-countdown .lp-msg .lp-tail {
+    font-size: clamp(12px, min(12cqw, 22cqh), 19px) !important;
+  }
+
+  .lp-en .lp-countdown .lp-msg .lp-tail {
+    font-size: clamp(10px, min(10cqw, 18cqh), 16px) !important;
+  }
+
+  .lp-countdown .lp-label {
+    flex: 0 0 auto !important;
   }
 }
