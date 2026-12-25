@@ -174,8 +174,6 @@ export interface Words {
   cardTitle: string;
   cardToday: string;
   cardTomorrow: string;
-  cardShortToday: string;
-  cardShortTomorrow: string;
   cardCompAm: string;
   cardCompPm: string;
   cardCompAll: string;
@@ -361,8 +359,6 @@ const zh: Words = {
   cardTitle: "调休速览",
   cardToday: "今天",
   cardTomorrow: "明天",
-  cardShortToday: "今天",
-  cardShortTomorrow: "明天",
   cardCompAm: "上午调休啦",
   cardCompPm: "下午调休啦",
   cardCompAll: "全天调休啦",
@@ -548,8 +544,6 @@ const en: Words = {
   cardTitle: "Comp Leave",
   cardToday: "Today",
   cardTomorrow: "Tomorrow",
-  cardShortToday: "Today",
-  cardShortTomorrow: "Tmrw",
   cardCompAm: "Morning comp leave!",
   cardCompPm: "Afternoon comp leave!",
   cardCompAll: "All-day comp leave!",
@@ -557,7 +551,7 @@ const en: Words = {
   cardShortAm: "AM off",
   cardShortPm: "PM off",
   cardShortAll: "Day off",
-  cardShortNone: "None",
+  cardShortNone: "No leave",
   cardValueAm: "AM off",
   cardValuePm: "PM off",
   cardValueAll: "All day off",

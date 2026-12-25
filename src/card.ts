@@ -38,24 +38,25 @@ function dayInfo(store: Store, date: string, label: string, w: Words): DayInfo {
   return { label, message: w.cardShortNone, readable: join(w.cardNoComp), value: w.cardValueNone, off: false };
 }
 
-const ICON_SIZE = "flex:none;width:14px;height:14px;width:clamp(12px,4.5cqw,20px);height:clamp(12px,4.5cqw,20px)";
-const SUN = `<svg viewBox="0 0 24 24" aria-hidden="true" style="${ICON_SIZE}"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const ICON_SIZE = "flex:none;width:10px;height:10px;width:clamp(10px,4cqw,20px);height:clamp(10px,4cqw,20px)";
+const SUN = `<svg viewBox="0 0 24 24" aria-hidden="true" style="${ICON_SIZE}"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 const CLOUD = `<svg viewBox="0 0 24 24" aria-hidden="true" style="${ICON_SIZE}"><path d="M6 18h11.5a3.5 3.5 0 0 0 .3-7 5.5 5.5 0 0 0-10.6-1.5A4.3 4.3 0 0 0 6 18z" fill="currentColor"/></svg>`;
+
+const PAD_Y = "var(--nt-card-padding-y, 8px)";
+const PAD_X = "var(--nt-card-padding-x, 10px)";
 
 /** Inline styles only, so the card needs no `cards.css` and stays compatible with API 1.0 declarations. */
 function buildCard(info: DayInfo, w: Words): Card {
-  const lang = currentLang();
-  const suffix = lang === "en" ? " " : "";
   const accent = info.off ? "var(--nt-color-orange)" : "var(--nt-color-teal)";
   const second = info.off ? "var(--nt-color-pink)" : "var(--nt-color-cyan)";
   const bg = `background:linear-gradient(135deg,color-mix(in srgb,${accent} 48%,var(--nt-surface)),color-mix(in srgb,${second} 42%,var(--nt-surface)))`;
   const icon = info.off ? SUN : CLOUD;
-  const shortLabel = lang === "en" ? (info.label === w.cardToday ? w.cardShortToday : w.cardShortTomorrow) : info.label;
-  const body = `${escapeHtml(shortLabel)}${suffix}${escapeHtml(info.message)}`;
-  const html = `<div style="display:flex;height:100%;min-height:0;min-width:0;font-family:var(--nt-font);container-type:inline-size">` +
-    `<div style="display:flex;flex:1;align-items:center;justify-content:center;min-height:28px;min-width:0;box-sizing:border-box;overflow:hidden;gap:4px;gap:clamp(3px,1.4cqw,8px);padding:2px 5px;padding:clamp(2px,1.6cqw,8px) clamp(5px,2.4cqw,12px);border-radius:var(--nt-radius-button,10px);${bg};color:var(--nt-text);font-size:11.5px;font-size:clamp(11px,3.4cqw,15px);font-weight:700;line-height:1.15;white-space:nowrap">` +
-    `<span style="flex:none;display:flex;align-items:center;color:${accent}">${icon}</span>` +
-    `<span style="min-width:0;overflow:hidden;text-overflow:ellipsis">${body}</span></div></div>`;
+  // Stretch into the card's own padding so the gradient fills the whole slot on desktop and phone widgets (1.6+).
+  const html = `<div style="display:flex;height:100%;min-height:calc(100% + 2 * ${PAD_Y});min-width:0;box-sizing:border-box;font-family:var(--nt-font);container-type:inline-size;margin:calc(-1 * ${PAD_Y}) calc(-1 * ${PAD_X})">` +
+    `<div style="display:flex;flex:1;flex-direction:column;justify-content:center;min-width:0;box-sizing:border-box;overflow:hidden;gap:1px;padding:calc(${PAD_Y} + 1px) calc(${PAD_X} + 2px);border-radius:var(--nt-radius-button,10px);${bg};color:var(--nt-text)">` +
+    `<span style="display:flex;align-items:center;gap:clamp(2px,1.6cqw,6px);color:${accent};font-size:10px;font-size:clamp(10px,6cqw,14px);font-weight:700;line-height:1.1;white-space:nowrap">${icon}<span>${escapeHtml(info.label)}</span></span>` +
+    `<span style="min-width:0;font-size:13px;font-size:clamp(13px,8cqw,20px);font-weight:800;line-height:1.15;white-space:nowrap">${escapeHtml(info.message)}</span>` +
+    `</div></div>`;
   return {
     title: `${w.cardTitle} · ${info.label}`,
     value: info.value,
