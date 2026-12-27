@@ -34,6 +34,10 @@ interface DayInfo {
   countParts?: [string, string, string];
   shortParts?: [string, string, string];
   numScale?: string;
+  /** Already-escaped HTML for the date line and the short line, with the half-day chip. */
+  dateHtml?: string;
+  shortHeadHtml?: string;
+  shortTailHtml?: string;
 }
 
 function dayInfo(store: Store, date: string, label: string, w: Words): DayInfo {
@@ -93,20 +97,36 @@ function countdownInfo(store: Store, from: string, w: Words): DayInfo {
   const tail = w.cardCountdownMessage("", days, emoji).replace(/^ · /, "");
   const displayTail = days === 0 ? (lang === "en" ? `Today ${emoji}` : `今天 ${emoji}`) : tail;
   const shortRaw = w.cardCountdownShort(compact, days, emoji);
-  const sep = shortRaw.indexOf(" · ");
-  const shortHead = sep >= 0 ? shortRaw.slice(0, sep + 3) : "";
-  const shortTail = sep >= 0 ? shortRaw.slice(sep + 3) : shortRaw;
+  const shortHead = days === 0 ? "" : `${compact} `;
+  const shortTail = shortRaw.slice(shortHead.length);
   const shortNum = countdownParts(shortTail, days, emoji);
+  // Say which half of the day is off for every next comp leave, near or far. The next
+  // comp leave always has a slot, so this is only missing for a store without one.
+  const daySlots = store.usages.filter((entry) => entry.type === "comp" && entry.date === date).map((entry) => entry.slot);
+  const dayAm = daySlots.includes("am");
+  const dayPm = daySlots.includes("pm");
+  const slotText = dayAm && dayPm ? w.cardSlotAll : dayAm ? w.cardSlotAm : dayPm ? w.cardSlotPm : "";
+  const slotChip = slotText
+    ? `<span class="lp-slot" style="color:color-mix(in srgb,${accent} 70%,var(--nt-text));background:color-mix(in srgb,${accent} 16%,var(--nt-surface))">${escapeHtml(slotText)}</span>`
+    : "";
+  const shortHeadText = shortHead + shortNum[0];
+  const shortHeadHtml = days === 0
+    ? ""
+    : escapeHtml(compact) + slotChip + escapeHtml(shortHeadText.slice(compact.length));
+  const shortTailHtml = days === 0 && slotChip ? slotChip + escapeHtml(shortNum[2]) : undefined;
   return {
     label: w.cardCountdownLabel,
     message: w.cardCountdownMessage(label, days, emoji),
     parts: [label, displayTail],
+    dateHtml: escapeHtml(label) + slotChip,
+    shortHeadHtml,
+    shortTailHtml,
     countParts: countdownParts(displayTail, days, emoji),
     shortParts: [shortHead + shortNum[0], shortNum[1], shortNum[2]],
-    numScale: days >= 100 ? "1.05em" : days >= 10 ? "1.1em" : "1.55em",
+    numScale: days >= 100 ? "1.05em" : days >= 10 ? "1.1em" : slotText && days === 0 ? "1.3em" : "1.55em",
     shortMessage: shortRaw,
-    readable: w.cardCountdownFull(label, days, emoji),
-    value: days === 0 ? emoji : lang === "en" ? `${days}d ${emoji}` : `还有${days}天 ${emoji}`,
+    readable: slotText ? w.cardCountdownSlotFull(label, days, emoji, slotText) : w.cardCountdownFull(label, days, emoji),
+    value: slotText ? w.cardCountdownSlotValue(days, emoji, slotText) : days === 0 ? emoji : lang === "en" ? `${days}d ${emoji}` : `还有${days}天 ${emoji}`,
     accent,
     second,
     countdown: true,
@@ -128,10 +148,10 @@ function buildCard(info: DayInfo, w: Words): Card {
   const dayNumStyle = `font-size:${info.numScale || "1.5em"};font-weight:900;line-height:.9;font-variant-numeric:tabular-nums;${numColor}`;
   const shortNumStyle = `font-size:1.35em;font-weight:900;line-height:.9;font-variant-numeric:tabular-nums;${numColor}`;
   const msgHtml = info.countParts
-    ? `<span class="lp-date">${escapeHtml(info.parts![0])}</span><span class="lp-tail">${escapeHtml(info.countParts[0])}<span class="lp-days-num" style="${dayNumStyle}">${escapeHtml(info.countParts[1])}</span>${escapeHtml(info.countParts[2])}</span>`
+    ? `<span class="lp-date">${info.dateHtml ?? escapeHtml(info.parts![0])}</span><span class="lp-tail">${escapeHtml(info.countParts[0])}<span class="lp-days-num" style="${dayNumStyle}">${escapeHtml(info.countParts[1])}</span>${escapeHtml(info.countParts[2])}</span>`
     : escapeHtml(info.message);
   const shortHtml = info.shortParts
-    ? `${escapeHtml(info.shortParts[0])}<span class="lp-days-num lp-short-num" style="${shortNumStyle}">${escapeHtml(info.shortParts[1])}</span>${escapeHtml(info.shortParts[2])}`
+    ? `${info.shortHeadHtml ?? escapeHtml(info.shortParts[0])}<span class="lp-days-num lp-short-num" style="${shortNumStyle}">${escapeHtml(info.shortParts[1])}</span>${info.shortTailHtml ?? escapeHtml(info.shortParts[2])}`
     : escapeHtml(info.shortMessage);
   const html = `<div class="lp-card${currentLang() === "en" ? " lp-en" : ""}">` +
     `<div class="lp-bg" style="${bg}"></div>` +

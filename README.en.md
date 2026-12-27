@@ -1,7 +1,7 @@
 # Leave Planner
 [简体中文](README.md)
 Plan overtime, comp leave, leave, late arrivals and absences on a calendar. Each overtime entry is one half-day credit; only Unused entries can be spent. Both comp leave and leave create a task due on the day, can be cancelled together with that task, and let you recreate the task if you delete it in NextTodo.
-Two plugin cards, for today and tomorrow, show your comp leave in phone home-screen widgets, the desktop menu bar panel and desktop widgets, such as "Today Afternoon off!" or "Tomorrow No leave". Peach Sunshine marks days off, Mint Breeze marks days with none, and both follow the app's theme and language.
+Three plugin cards — today, tomorrow and the countdown to your next comp leave — show your leave in phone home-screen widgets, the desktop menu bar panel and desktop widgets, such as "Today Afternoon off!", "Tomorrow No leave" or "4 days to go 😊". Peach Sunshine marks days off, Mint Breeze marks days with none, the countdown changes colour and face by how close it is and names the morning, afternoon or whole day. All follow the app's theme and language.
 
 ## How to use
 

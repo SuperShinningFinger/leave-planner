@@ -194,6 +194,11 @@ export interface Words {
   cardCountdownMessage: (date: string, days: number, emoji: string) => string;
   cardCountdownShort: (date: string, days: number, emoji: string) => string;
   cardCountdownFull: (date: string, days: number, emoji: string) => string;
+  cardSlotAm: string;
+  cardSlotPm: string;
+  cardSlotAll: string;
+  cardCountdownSlotFull: (date: string, days: number, emoji: string, slot: string) => string;
+  cardCountdownSlotValue: (days: number, emoji: string, slot: string) => string;
 }
 
 const zh: Words = {
@@ -384,10 +389,19 @@ const zh: Words = {
   cardCountdownNone: "暂无安排 😴",
   cardCountdownNoneFull: "暂无下次调休安排 😴",
   cardCountdownMessage: (date, days, emoji) => days === 0 ? `${date} · 就是今天 ${emoji}` : `${date} · 还有${days}天 ${emoji}`,
-  cardCountdownShort: (date, days, emoji) => days === 0 ? `今天 ${emoji}` : `${date} · 还有${days}天${emoji}`,
+  cardCountdownShort: (date, days, emoji) => days === 0 ? `今天 ${emoji}` : `${date} 还有${days}天${emoji}`,
   cardCountdownFull: (date, days, emoji) => days === 0
     ? `距离下次调休（${date}）就是今天${emoji}`
     : `距离下次调休（${date}）还有${days}天${emoji}`,
+  cardSlotAm: "上午",
+  cardSlotPm: "下午",
+  cardSlotAll: "全天",
+  cardCountdownSlotFull: (date, days, emoji, slot) => days === 0
+    ? `距离下次调休（${date}）就是今天，${slot}调休${emoji}`
+    : `距离下次调休（${date}）还有${days}天，${slot}调休${emoji}`,
+  cardCountdownSlotValue: (days, emoji, slot) => days === 0
+    ? `今天 ${slot} ${emoji}`
+    : `还有${days}天 ${slot} ${emoji}`,
 };
 
 const en: Words = {
@@ -578,10 +592,19 @@ const en: Words = {
   cardCountdownNone: "None yet 😴",
   cardCountdownNoneFull: "No upcoming comp leave 😴",
   cardCountdownMessage: (date, days, emoji) => days === 0 ? `${date} · Today ${emoji}` : `${date} · ${days}d to go ${emoji}`,
-  cardCountdownShort: (date, days, emoji) => days === 0 ? `Today ${emoji}` : `${date} · ${days}d ${emoji}`,
+  cardCountdownShort: (date, days, emoji) => days === 0 ? `Today ${emoji}` : `${date} ${days}d ${emoji}`,
   cardCountdownFull: (date, days, emoji) => days === 0
     ? `Comp leave today (${date}) ${emoji}`
     : `${days} days to comp leave (${date}) ${emoji}`,
+  cardSlotAm: "AM",
+  cardSlotPm: "PM",
+  cardSlotAll: "All day",
+  cardCountdownSlotFull: (date, days, emoji, slot) => days === 0
+    ? `Comp leave today (${date}), ${slot} ${emoji}`
+    : `Comp leave in ${days} days (${date}), ${slot} ${emoji}`,
+  cardCountdownSlotValue: (days, emoji, slot) => days === 0
+    ? `Today ${slot} ${emoji}`
+    : `${days}d ${slot} ${emoji}`,
 };
 
 export function words(lang: Lang = currentLang()): Words {
